@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  <script src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+
+  <script>
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    
+    var option = {
+      xAxis: {
+        type: 'category',
+        data: ['1期', '2期', '3期', '4期'],
+        axisLine: {
+          lineStyle: {
+            color: '#e0e0e0' // 白灰色坐标轴线
+          }
+        },
+        axisTick: {
+          lineStyle: {
+            color: '#e0e0e0' // 白灰色刻度线
+          }
+        },
+        axisLabel: {
+          color: '#e0e0e0' // 白灰色文字
+        }
+      },
+      yAxis: {
+        type: 'value',
+        axisLine: {
+          lineStyle: {
+            color: '#e0e0e0' // 白灰色坐标轴线
+          }
+        },
+        axisTick: {
+          lineStyle: {
+            color: '#e0e0e0' // 白灰色刻度线
+          }
+        },
+        axisLabel: {
+          color: '#e0e0e0' // 白灰色文字
+        },
+        splitLine: {
+          show: false // 去除横向网格线
+        }
+      },
+      series: [{
+        data: [28, 76, 81, 24],
+        type: 'line',
+        lineStyle: {
+          color: '#e0e0e0', // 白灰色线条
+          width: 3
+        },
+        itemStyle: {
+          color: '#e0e0e0' // 白灰色数据点
+        },
+        label: {
+          show: true,
+          color: '#e0e0e0', // 白灰色数据标签
+          fontSize: 12,
+          formatter: '{c}'
+        }
+      }]
+    };
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
